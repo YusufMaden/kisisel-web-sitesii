@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Yusuf Maden kişisel yazılım portfolyosu. Projelerim, yeteneklerim ve yazılım öğrenme yolculuğum.">
+    <title>Yusuf Maden | Developer Portfolio</title>
+    <style>
+/* RENKLER VE GENEL AYARLAR */
+:root {
+    --bg: #080b18;
+    --card: #111a2e;
+    --card-light: #182640;
+    --white: #f6f8ff;
+    --gray: #b2bfd5;
+    --green: #65f5cc;
+    --blue: #68a7ff;
+    --purple: #b18cff;
+    --orange: #ffb36b;
+    --pink: #ff7bbd;
+    --border: #263651;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background:
+        radial-gradient(ellipse at 10% 0%, #162443 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 25%, #17152d 0%, transparent 35%),
+        var(--bg);
+    color: var(--white);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+a {
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+}
+
+/* ÜST MENÜ */
+.header {
+    background: rgba(8, 11, 24, 0.92);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(18px);
+}
+
+.navbar {
+    min-height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* ŞEKİLLİ YUSUF LOGOSU */
+.logo {
+    font-family: "Arial Black", "Segoe UI", sans-serif;
+    font-size: 31px;
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: -2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: white;
+    text-shadow: 0 0 20px rgba(101, 245, 204, 0.12);
+    transition: 0.3s;
+}
+
+.logo span {
+    color: var(--green);
+    font-size: 38px;
+    font-style: normal;
+    text-shadow: 0 0 20px rgba(101, 245, 204, 0.6);
+}
+
+.logo:hover {
+    transform: skewX(-8deg) scale(1.05);
+}
+
+/* NAVİGASYON */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+    text-shadow: 0 0 15px rgba(101, 245, 204, 0.5);
+}
+
+.nav-button {
+    color: var(--white);
+    background: #151f35;
+    border: 1px solid #35445f;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 11px;
+    transition: 0.3s;
+}
+
+.nav-button span {
+    color: var(--green);
+}
+
+.nav-button:hover {
+    border-color: var(--green);
+    box-shadow: 0 0 20px rgba(101, 245, 204, 0.1);
+}
+
+/* ANA SAYFA */
+.hero {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 60px;
+    padding-top: 95px;
+    padding-bottom: 85px;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 16px;
+}
+
+.dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 12px var(--green);
+    margin-right: 8px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 6.5vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -3px;
+    font-weight: 900;
+    margin-bottom: 25px;
+}
+
+.gradient-text {
+    background: linear-gradient(90deg, #65f5cc, #68a7ff, #b18cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-description {
+    color: var(--gray);
+    font-size: 14px;
+    max-width: 490px;
+    line-height: 1.9;
+    margin-bottom: 27px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.button {
+    display: inline-block;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.button-primary {
+    background: linear-gradient(135deg, var(--green), #4bd6b3);
+    color: #07141a;
+    box-shadow: 0 0 20px rgba(101, 245, 204, 0.12);
+}
+
+.button-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 30px rgba(101, 245, 204, 0.3);
+}
+
+.button-secondary {
+    background: #151f35;
+    color: var(--white);
+    border: 1px solid #35445f;
+}
+
+.button-secondary:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+.hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.hero-tags span {
+    color: #c3cce0;
+    font-size: 10px;
+    background: #131e33;
+    border: 1px solid #293a54;
+    padding: 6px 11px;
+    border-radius: 30px;
+}
+
+/* PROFİL PANELİ */
+.profile-card {
+    background: linear-gradient(145deg, #123343, #151e38, #101628);
+    border: 1px solid #315166;
+    border-radius: 18px;
+    min-height: 370px;
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    background: rgba(101, 245, 204, 0.08);
+    border-radius: 50%;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: blur(30px);
+}
+
+.profile-top,
+.profile-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #a9bdd4;
+    font-size: 10px;
+    position: relative;
+}
+
+.online {
+    color: var(--green);
+}
+
+.online i {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    margin-right: 5px;
+    box-shadow: 0 0 10px var(--green);
+}
+
+.profile-avatar {
+    width: 180px;
+    height: 180px;
+    border: 1px solid #3a596b;
+    border-radius: 50%;
+    margin: 25px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.avatar-ring {
+    position: absolute;
+    inset: 12px;
+    border: 1px dashed #4b7784;
+    border-radius: 50%;
+    animation: rotate 25s linear infinite;
+}
+
+.ring-two {
+    inset: 25px;
+    border-color: rgba(101, 245, 204, 0.3);
+    animation-direction: reverse;
+}
+
+.profile-avatar span {
+    font-size: 95px;
+    color: var(--green);
+    font-weight: 900;
+    position: relative;
+    text-shadow: 0 0 30px rgba(101, 245, 204, 0.3);
+}
+
+.profile-text {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.profile-text h3 {
+    font-size: 16px;
+    color: white;
+}
+
+.profile-text p {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.intro-line {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 18px;
+    color: #8d9db7;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* BÖLÜMLER */
+.section {
+    padding-top: 90px;
+    padding-bottom: 15px;
+    scroll-margin-top: 85px;
+}
+
+.section h2 {
+    color: white;
+    font-size: clamp(30px, 4vw, 43px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    margin-bottom: 12px;
+}
+
+.title-dot {
+    color: var(--green);
+}
+
+.section-intro {
+    color: var(--gray);
+    font-size: 13px;
+    max-width: 650px;
+    margin-bottom: 30px;
+}
+
+/* HAKKIMDA */
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.info-card {
+    background: linear-gradient(145deg, #14213a, #101729);
+    border: 1px solid #293b58;
+    border-radius: 14px;
+    padding: 27px;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--green);
+    box-shadow: 0 15px 35px rgba(101, 245, 204, 0.07);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.card-icon {
+    color: var(--green);
+    background: #173b3b;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-weight: 800;
+}
+
+.card-label {
+    color: #9eacc5;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+}
+
+.info-card h3 {
+    color: white;
+    font-size: 19px;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.info-card p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+/* EĞİTİM */
+.education-card {
+    background: linear-gradient(145deg, #14213a, #101729);
+    border: 1px solid #293b58;
+    border-radius: 14px;
+    padding: 30px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.education-item {
+    padding-right: 15px;
+}
+
+.small-label {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.education-item h3 {
+    color: white;
+    font-size: 17px;
+    margin: 12px 0;
+}
+
+.education-item p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+/* YETENEKLER */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    background: linear-gradient(145deg, #14213a, #101729);
+    border: 1px solid #293b58;
+    border-radius: 12px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--green);
+    box-shadow: 0 10px 30px rgba(101, 245, 204, 0.08);
+}
+
+.skill-icon {
+    display: inline-flex;
+    min-width: 40px;
+    height: 40px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 11px;
+    font-weight: 900;
+    padding: 5px;
+}
+
+.green-icon {
+    background: #173b3b;
+    color: var(--green);
+}
+
+.blue-icon {
+    background: #192d4c;
+    color: var(--blue);
+}
+
+.purple-icon {
+    background: #302448;
+    color: var(--purple);
+}
+
+.orange-icon {
+    background: #382a22;
+    color: var(--orange);
+}
+
+.pink-icon {
+    background: #382337;
+    color: var(--pink);
+}
+
+.skill-card h3 {
+    color: white;
+    font-size: 15px;
+    margin-top: 15px;
+}
+
+.skill-card p {
+    color: var(--gray);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.skill-line {
+    width: 100%;
+    height: 4px;
+    background: #26354c;
+    border-radius: 10px;
+    margin-top: 18px;
+    overflow: hidden;
+}
+
+.skill-line span {
+    display: block;
+    width: 65%;
+    height: 100%;
+    background: var(--green);
+    border-radius: 10px;
+}
+
+.blue-line span {
+    background: var(--blue);
+    width: 50%;
+}
+
+.purple-line span {
+    background: var(--purple);
+    width: 60%;
+}
+
+.orange-line span {
+    background: var(--orange);
+    width: 75%;
+}
+
+.pink-line span {
+    background: var(--pink);
+    width: 50%;
+}
+
+/* PROJELER */
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.project-card {
+    background: #111a2e;
+    border: 1px solid #293b58;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: 0.35s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    border-color: #50698c;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.project-preview {
+    height: 200px;
+    padding: 18px;
+}
+
+.green-preview {
+    background: linear-gradient(135deg, #123b35, #162b3c);
+}
+
+.purple-preview {
+    background: linear-gradient(135deg, #30234a, #18233d);
+}
+
+.blue-preview {
+    background: linear-gradient(135deg, #193c59, #16233d);
+}
+
+.orange-preview {
+    background: linear-gradient(135deg, #432b27, #17243b);
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 9px;
+    color: #c3d3e6;
+    letter-spacing: 1px;
+}
+
+.preview-window {
+    background: rgba(8, 15, 29, 0.85);
+    border: 1px solid #34515d;
+    border-radius: 10px;
+    padding: 17px;
+    margin-top: 20px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.preview-window p {
+    color: white;
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.progress-line {
+    height: 5px;
+    background: #29384c;
+    border-radius: 5px;
+    margin-top: 10px;
+    overflow: hidden;
+}
+
+.progress-line i {
+    display: block;
+    height: 100%;
+    width: 70%;
+    background: linear-gradient(90deg, var(--green), var(--blue));
+    border-radius: 5px;
+}
+
+.progress-line:nth-child(3) i {
+    width: 48%;
+}
+
+.progress-line:nth-child(4) i {
+    width: 85%;
+}
+
+.preview-bottom {
+    color: #7993aa;
+    font-size: 8px;
+    letter-spacing: 1px;
+    margin-top: 13px;
+}
+
+.book-row {
+    display: flex;
+    justify-content: space-between;
+    color: #c1cce0;
+    font-size: 10px;
+    padding: 7px 0;
+    border-top: 1px solid #28344a;
+}
+
+.book-row span {
+    color: var(--purple);
+}
+
+.website-window p {
+    color: var(--green);
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.website-window h4 {
+    color: white;
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.website-window span {
+    color: var(--blue);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.task-row {
+    color: #c5d2e4;
+    font-size: 10px;
+    padding: 5px 0;
+}
+
+.project-info {
+    padding: 25px;
+}
+
+.project-number {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.project-info h3 {
+    color: white;
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.project-info p {
+    color: var(--gray);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.project-tags {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.project-tags span {
+    color: var(--green);
+    background: #173b3b;
+    border: 1px solid #285c50;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.purple-tags span {
+    color: var(--purple);
+    background: #302448;
+    border-color: #4a3868;
+}
+
+.blue-tags span {
+    color: var(--blue);
+    background: #192d4c;
+    border-color: #314c71;
+}
+
+.orange-tags span {
+    color: var(--orange);
+    background: #382a22;
+    border-color: #624536;
+}
+
+/* SERTİFİKALAR */
+.certificate-card {
+    background: linear-gradient(145deg, #14213a, #101729);
+    border: 1px solid #293b58;
+    border-radius: 14px;
+    padding: 28px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.certificate-icon {
+    background: #173b3b;
+    color: var(--green);
+    padding: 13px;
+    border-radius: 10px;
+    font-size: 23px;
+}
+
+.certificate-info {
+    flex: 1;
+}
+
+.certificate-info h3 {
+    color: white;
+    font-size: 16px;
+    margin-bottom: 7px;
+}
+
+.certificate-info p {
+    color: var(--gray);
+    font-size: 12px;
+}
+
+.certificate-status {
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* İLETİŞİM */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 25px;
+}
+
+.contact-card {
+    background: linear-gradient(145deg, #14213a, #101729);
+    border: 1px solid #293b58;
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 17px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    border-color: var(--blue);
+    transform: translateY(-3px);
+}
+
+.contact-icon {
+    background: #192d4c;
+    color: var(--blue);
+    border-radius: 9px;
+    padding: 10px;
+    font-size: 14px;
+}
+
+.contact-card h3 {
+    color: white;
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.contact-card p {
+    color: var(--gray);
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.contact-card a {
+    color: var(--blue);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+.contact-card a:hover {
+    color: var(--green);
+}
+
+.contact-form {
+    background: linear-gradient(145deg, #14213a, #101729);
+    border: 1px solid #293b58;
+    border-radius: 14px;
+    padding: 28px;
+}
+
+.contact-form h3 {
+    color: white;
+    font-size: 21px;
+    margin-bottom: 5px;
+}
+
+.contact-form > p {
+    color: var(--gray);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.contact-form label {
+    display: block;
+    color: #dce5f5;
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    background: #0a1223;
+    border: 1px solid #2b3a55;
+    border-radius: 8px;
+    padding: 13px;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    margin-bottom: 18px;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 15px rgba(101, 245, 204, 0.08);
+}
+
+.contact-form textarea {
+    resize: vertical;
+}
+
+/* ALT BİLGİ */
+.footer {
+    margin-top: 90px;
+    padding-top: 27px;
+    padding-bottom: 35px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-logo {
+    font-family: "Arial Black", sans-serif;
+    font-weight: 900;
+    font-style: italic;
+    font-size: 23px;
+    letter-spacing: -1px;
+    color: white;
+}
+
+.footer-logo span {
+    color: var(--green);
+}
+
+.footer-description {
+    color: var(--gray);
+    font-size: 10px;
+    margin-left: 10px;
+}
+
+.footer p {
+    color: var(--gray);
+    font-size: 11px;
+}
+
+.footer a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+/* ANİMASYONLAR */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TABLET */
+@media (max-width: 900px) {
+    .navbar {
+        flex-wrap: wrap;
+        padding: 12px 0;
+    }
+
+    .nav-links {
+        gap: 14px;
+    }
+
+    .hero {
+        gap: 35px;
+    }
+
+    .hero h1 {
+        font-size: 52px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* TELEFON */
+@media (max-width: 650px) {
+    .navbar {
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        order: 3;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-button {
+        margin-left: auto;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 55px;
+        padding-bottom: 55px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .profile-card {
+        min-height: 320px;
+    }
+
+    .section {
+        padding-top: 65px;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .education-card {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .certificate-status {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* KÜÇÜK EKRAN */
+@media (max-width: 400px) {
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-line {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .section h2 {
+        font-size: 28px;
+    }
+}
+
+/* METİN SEÇİMİ */
+::selection {
+    background: var(--green);
+    color: #08121b;
+}
+
+/* KAYDIRMA ÇUBUĞU */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #080b18;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #354966;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--green);
+}
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="navbar container">
+        <a href="#anasayfa" class="logo">Yusuf<span>.</span></a>
+
+        <ul class="nav-links">
+            <li><a href="#hakkimda">Hakkımda</a></li>
+            <li><a href="#egitim">Eğitim</a></li>
+            <li><a href="#yetenekler">Yetenekler</a></li>
+            <li><a href="#projeler">Projeler</a></li>
+            <li><a href="#sertifikalar">Sertifikalar</a></li>
+        </ul>
+
+        <a href="#iletisim" class="nav-button">İletişim <span>↗</span></a>
+    </nav>
+</header>
+
+<main>
+
+<section class="hero container" id="anasayfa">
+
+    <div class="hero-content">
+        <p class="eyebrow"><span class="dot"></span> MERHABA, PORTFOLYOMA HOŞ GELDİN</p>
+
+        <h1>Merhaba, Ben<br><span class="gradient-text">Yusuf Maden.</span></h1>
+
+        <p class="hero-description">
+            11. sınıf öğrencisiyim. Yazılım öğreniyor, fikirlerimi
+            küçük ama anlamlı projelere dönüştürmeye çalışıyorum.
+            Her yeni kod satırı benim için yeni bir deneyim.
+            Bu site, öğrendiklerimi ve geliştirdiğim projeleri
+            paylaşmak için hazırladığım kişisel alanım.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#projeler" class="button button-primary">Projelerimi keşfet <span>↗</span></a>
+            <a href="#hakkimda" class="button button-secondary">Beni tanı</a>
+        </div>
+
+        <div class="hero-tags">
+            <span>11. Sınıf Öğrencisi</span>
+            <span>Yazılım Geliştirme</span>
+            <span>Yeni Fikirler</span>
+        </div>
+    </div>
+
+    <div class="profile-card">
+        <div class="profile-top">
+            <span>YUSUF MADEN / DEVELOPER</span>
+            <span class="online"><i></i> Öğrenmeye devam</span>
+        </div>
+
+        <div class="profile-avatar">
+            <div class="avatar-ring"></div>
+            <div class="avatar-ring ring-two"></div>
+            <span>Y</span>
+        </div>
+
+        <div class="profile-text">
+            <h3>Merak. Öğrenme. Üretme.</h3>
+            <p>Her gün daha iyi bir geliştirici olmak için çalışıyorum.</p>
+        </div>
+
+        <div class="profile-bottom">
+            <span>PERSONAL PORTFOLIO</span>
+            <span>YM / 2026</span>
+        </div>
+    </div>
+
+</section>
+
+<div class="container intro-line">
+    <span>YUSUF MADEN / KİŞİSEL PORTFOLYO</span>
+    <span>ÖĞRENİYORUM. GELİŞTİRİYORUM. ÜRETİYORUM.</span>
+</div>
+
+<section class="section container" id="hakkimda">
+
+    <p class="eyebrow">01 / HAKKIMDA</p>
+    <h2>Yusuf Maden<span class="title-dot">.</span></h2>
+
+    <p class="section-intro">
+        Kendimi tanımak ve yaptıklarımı paylaşmak için hazırladığım kişisel alanım.
+    </p>
+
+    <div class="about-grid">
+
+        <article class="info-card">
+            <div class="card-top">
+                <span class="card-icon">01</span>
+                <span class="card-label">BEN KİMİM?</span>
+            </div>
+
+            <h3>Yazılıma merak duyan bir öğrenciyim.</h3>
+
+            <p>
+                11. sınıfta eğitimime devam ediyorum. Bilgisayarların
+                nasıl çalıştığını, uygulamaların nasıl geliştirildiğini
+                ve bir fikrin nasıl çalışan bir projeye dönüştüğünü
+                öğrenmek ilgimi çekiyor. Boş zamanlarımda yazılım
+                üzerine çalışıyor ve öğrendiklerimi deniyorum.
+            </p>
+        </article>
+
+        <article class="info-card">
+            <div class="card-top">
+                <span class="card-icon purple-icon">02</span>
+                <span class="card-label">HEDEFLERİM</span>
+            </div>
+
+            <h3>Her projede yeni bir şey öğrenmek istiyorum.</h3>
+
+            <p>
+                Amacım yazılım konusunda sağlam bir temel oluşturmak.
+                Kod yazarken karşılaştığım sorunları çözmek, yeni
+                teknolojiler öğrenmek ve zamanla daha kapsamlı
+                uygulamalar geliştirmek için çalışıyorum.
+            </p>
+        </article>
+
+    </div>
+</section>
+
+<section class="section container" id="egitim">
+
+    <p class="eyebrow">02 / EĞİTİM</p>
+    <h2>Eğitim yolculuğum<span class="title-dot">.</span></h2>
+
+    <p class="section-intro">
+        Öğrenmeye devam ettiğim ve kendime yeni hedefler belirlediğim dönem.
+    </p>
+
+    <div class="education-card">
+
+        <div class="education-item">
+            <span class="small-label">01 / EĞİTİM</span>
+            <h3>Lise eğitimi</h3>
+            <p>Temel bilgilerimi geliştiriyor ve yeni konular öğreniyorum.</p>
+        </div>
+
+        <div class="education-item">
+            <span class="small-label blue-label">02 / SINIF</span>
+            <h3>11. Sınıf</h3>
+            <p>Okul derslerime ve yazılım alanındaki gelişimime odaklanıyorum.</p>
+        </div>
+
+        <div class="education-item">
+            <span class="small-label purple-label">03 / HEDEF</span>
+            <h3>Kendimi geliştirmek</h3>
+            <p>Öğrendiklerimi uygulayarak daha iyi projeler üretmek istiyorum.</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="section container" id="yetenekler">
+
+    <p class="eyebrow">03 / TEKNOLOJİLER</p>
+    <h2>Kullandığım teknolojiler<span class="title-dot">.</span></h2>
+
+    <p class="section-intro">
+        Üzerinde çalıştığım ve geliştirmeye devam ettiğim teknik beceriler.
+    </p>
+
+    <div class="skills-grid">
+
+        <article class="skill-card">
+            <span class="skill-icon green-icon">C#</span>
+            <h3>C#</h3>
+            <p>Programlama</p>
+            <div class="skill-line"><span></span></div>
+        </article>
+
+        <article class="skill-card">
+            <span class="skill-icon blue-icon">SQL</span>
+            <h3>SQL</h3>
+            <p>Veritabanı</p>
+            <div class="skill-line blue-line"><span></span></div>
+        </article>
+
+        <article class="skill-card">
+            <span class="skill-icon orange-icon">HTML</span>
+            <h3>HTML</h3>
+            <p>Web geliştirme</p>
+            <div class="skill-line orange-line"><span></span></div>
+        </article>
+
+        <article class="skill-card">
+            <span class="skill-icon purple-icon">CSS</span>
+            <h3>CSS</h3>
+            <p>Web tasarımı</p>
+            <div class="skill-line purple-line"><span></span></div>
+        </article>
+
+        <article class="skill-card">
+            <span class="skill-icon pink-icon">ALG</span>
+            <h3>Algoritma</h3>
+            <p>Problem çözme</p>
+            <div class="skill-line pink-line"><span></span></div>
+        </article>
+
+        <article class="skill-card">
+            <span class="skill-icon blue-icon">GIT</span>
+            <h3>Git</h3>
+            <p>Versiyon kontrolü</p>
+            <div class="skill-line blue-line"><span></span></div>
+        </article>
+
+        <article class="skill-card">
+            <span class="skill-icon green-icon">GH</span>
+            <h3>GitHub</h3>
+            <p>Proje paylaşımı</p>
+            <div class="skill-line"><span></span></div>
+        </article>
+
+    </div>
+</section>
+
+<section class="section container" id="projeler">
+
+    <p class="eyebrow">04 / PROJELERİM</p>
+    <h2>Üzerinde çalıştığım projeler<span class="title-dot">.</span></h2>
+
+    <p class="section-intro">
+        Öğrendiklerimi uygulamak, yeni şeyler denemek ve kendimi geliştirmek için
+        hazırladığım proje fikirleri ve uygulamalar.
+    </p>
+
+    <div class="projects-grid">
+
+        <article class="project-card">
+            <div class="project-preview green-preview">
+                <div class="preview-header">
+                    <span>NOT TAKİP SİSTEMİ</span>
+                    <span>01 / APP</span>
+                </div>
+
+                <div class="preview-window">
+                    <p>Öğrenci Not Paneli</p>
+                    <div class="progress-line"><i></i></div>
+                    <div class="progress-line"><i></i></div>
+                    <div class="progress-line"><i></i></div>
+                    <div class="preview-bottom">DERS TAKİBİ / NOTLAR</div>
+                </div>
+            </div>
+
+            <div class="project-info">
+                <span class="project-number">PROJE 01</span>
+                <h3>Öğrenci Not Takip Sistemi</h3>
+                <p>
+                    Öğrencilerin ders notlarını düzenli şekilde takip
+                    edebilmesi için tasarladığım uygulama. Notları
+                    kaydetme, listeleme ve ders bazında düzenleme
+                    işlemlerine odaklanıyor.
+                </p>
+                <div class="project-tags"><span>C#</span><span>SQL</span></div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-preview purple-preview">
+                <div class="preview-header">
+                    <span>KÜTÜPHANE OTOMASYONU</span>
+                    <span>02 / APP</span>
+                </div>
+
+                <div class="preview-window">
+                    <p>Kitap Kataloğu</p>
+                    <div class="book-row">Kitap Listesi <span>↗</span></div>
+                    <div class="book-row">Kitap Arama <span>↗</span></div>
+                    <div class="book-row">Ödünç İşlemleri <span>↗</span></div>
+                    <div class="preview-bottom">KİTAP YÖNETİMİ / KATALOG</div>
+                </div>
+            </div>
+
+            <div class="project-info">
+                <span class="project-number purple-label">PROJE 02</span>
+                <h3>Kütüphane Otomasyonu</h3>
+                <p>
+                    Kitapların kaydedildiği, arandığı ve ödünç alma
+                    işlemlerinin takip edildiği bir otomasyon sistemi.
+                    Veritabanı mantığını geliştirmek için tasarladığım proje.
+                </p>
+                <div class="project-tags purple-tags"><span>C#</span><span>SQL</span></div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-preview blue-preview">
+                <div class="preview-header">
+                    <span>PERSONAL WEBSITE</span>
+                    <span>03 / WEB</span>
+                </div>
+
+                <div class="preview-window website-window">
+                    <p>YUSUF.</p>
+                    <h4>Merhaba, Ben Yusuf</h4>
+                    <span>PERSONAL PORTFOLIO</span>
+                </div>
+            </div>
+
+            <div class="project-info">
+                <span class="project-number blue-label">PROJE 03</span>
+                <h3>Kişisel Web Sitem</h3>
+                <p>
+                    Kendimi, yeteneklerimi ve projelerimi paylaşmak
+                    için hazırladığım kişisel portfolyo sitesi.
+                    Tasarımını Figma üzerinde hazırlayıp HTML ve CSS ile geliştiriyorum.
+                </p>
+                <div class="project-tags blue-tags"><span>HTML</span><span>CSS</span></div>
+            </div>
+        </article>
+
+        <article class="project-card">
+            <div class="project-preview orange-preview">
+                <div class="preview-header">
+                    <span>GÜNLÜK GÖREVLER</span>
+                    <span>04 / APP</span>
+                </div>
+
+                <div class="preview-window task-window">
+                    <p>Yapılacaklar Listesi</p>
+                    <div class="task-row">✓ Ders çalışmak</div>
+                    <div class="task-row">✓ Projeye devam etmek</div>
+                    <div class="task-row">○ Yeni konu öğrenmek</div>
+                    <div class="preview-bottom">GÖREV TAKİBİ / PLANLAMA</div>
+                </div>
+            </div>
+
+            <div class="project-info">
+                <span class="project-number orange-label">PROJE 04</span>
+                <h3>Yapılacaklar Listesi</h3>
+                <p>
+                    Günlük görevleri kaydetmek ve tamamlanan işleri
+                    takip etmek için tasarladığım görev yönetim
+                    uygulaması. Düzenli çalışma alışkanlığı kazanmayı amaçlıyor.
+                </p>
+                <div class="project-tags orange-tags"><span>C#</span><span>Algoritma</span></div>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section class="section container" id="sertifikalar">
+
+    <p class="eyebrow">05 / SERTİFİKALAR</p>
+    <h2>Sertifikalarım<span class="title-dot">.</span></h2>
+
+    <p class="section-intro">
+        Katıldığım eğitimler ve kazandığım belgeler.
+    </p>
+
+    <div class="certificate-card">
+        <div class="certificate-icon">✦</div>
+
+        <div class="certificate-info">
+            <h3>Yeni bilgiler öğrenmeye devam ediyorum.</h3>
+            <p>
+                Yazılım alanında öğrendiklerimi geliştirmek ve yeni
+                eğitimlerle bilgilerimi artırmak istiyorum.
+                Kazandığım sertifikaları burada paylaşacağım.
+            </p>
+        </div>
+
+        <span class="certificate-status">GELİŞİM SÜRECİNDE</span>
+    </div>
+
+</section>
+
+<section class="section container" id="iletisim">
+
+    <p class="eyebrow">06 / İLETİŞİM</p>
+    <h2>Birlikte konuşalım<span class="title-dot">.</span></h2>
+
+    <p class="section-intro">
+        Projelerim hakkında konuşmak, fikir paylaşmak veya benimle
+        iletişime geçmek istersen aşağıdaki alanı kullanabilirsin.
+    </p>
+
+    <div class="contact-grid">
+
+        <div class="contact-info">
+
+            <div class="contact-card">
+                <span class="contact-icon">✉</span>
+                <div>
+                    <h3>E-posta</h3>
+                    <p>Benimle e-posta üzerinden iletişime geçebilirsin.</p>
+                    <a href="mailto:mailadresin@example.com">E-posta gönder ↗</a>
+                </div>
+            </div>
+
+            <div class="contact-card">
+                <span class="contact-icon">GH</span>
+                <div>
+                    <h3>GitHub</h3>
+                    <p>Projelerimi ve kodlarımı inceleyebilirsin.</p>
+                    <a href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub profilim ↗</a>
+                </div>
+            </div>
+
+        </div>
+
+        <form class="contact-form" action="mailto:mailadresin@example.com" method="post" enctype="text/plain">
+
+            <h3>Mesaj gönder</h3>
+            <p>Bir mesaj bırak, iletişimde kalalım.</p>
+
+            <div class="form-row">
+                <div>
+                    <label for="name">Ad Soyad</label>
+                    <input type="text" id="name" name="Ad Soyad" placeholder="Adını yaz" required>
+                </div>
+
+                <div>
+                    <label for="email">E-posta</label>
+                    <input type="email" id="email" name="E-posta" placeholder="E-posta adresin" required>
+                </div>
+            </div>
+
+            <label for="subject">Konu</label>
+            <input type="text" id="subject" name="Konu" placeholder="Mesajının konusu" required>
+
+            <label for="message">Mesaj</label>
+            <textarea id="message" name="Mesaj" rows="5" placeholder="Mesajını buraya yaz..." required></textarea>
+
+            <button type="submit" class="button button-primary">Mesaj gönder ↗</button>
+
+        </form>
+
+    </div>
+</section>
+
+</main>
+
+<footer class="footer container">
+    <div>
+        <span class="footer-logo">Yusuf<span>.</span></span>
+        <span class="footer-description">Kişisel Portfolyo</span>
+    </div>
+
+    <p>Öğrenmeye, geliştirmeye ve üretmeye devam ediyorum.</p>
+
+    <a href="#anasayfa">Başa dön ↑</a>
+</footer>
+
+</body>
+</html>
